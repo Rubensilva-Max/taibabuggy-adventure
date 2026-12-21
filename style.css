@@ -1778,3 +1778,113 @@ img {
     animation: none !important;
   }
 }
+
+/* ==========================================
+   TAIBA BUGGY — DESERT ATMOSPHERE
+   DUNES / DEPTH / GROUND SHADOW
+========================================== */
+
+.buggy-scene {
+  background:
+    radial-gradient(
+      ellipse 48% 13% at 50% 82%,
+      rgba(7, 30, 39, .25),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 70% 22% at 50% 100%,
+      rgba(232, 213, 180, .22),
+      transparent 100%
+    );
+}
+
+/* SOMBRA DE CONTATO DO BUGGY */
+.buggy-scene #buggyCanvas {
+  position: relative;
+  z-index: 2;
+}
+
+/* CAMADAS DE AREIA */
+.hero-background {
+  background-position: center center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+}
+
+/* MOVIMENTO ATMOSFÉRICO */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto -10% -8% -10%;
+  height: 25%;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 20% 100%,
+      rgba(232,213,180,.18),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at 80% 100%,
+      rgba(245,235,221,.14),
+      transparent 65%
+    );
+  filter: blur(20px);
+  animation: duneAtmosphere 9s ease-in-out infinite alternate;
+}
+
+@keyframes duneAtmosphere {
+  from {
+    transform: translateX(-2%) scaleY(.9);
+    opacity: .45;
+  }
+  to {
+    transform: translateX(2%) scaleY(1.15);
+    opacity: .9;
+  }
+}
+
+/* TEXTURA DE AREIA SUTIL */
+.hero-grain {
+  pointer-events: none;
+  opacity: .22;
+}
+
+/* RESPOSTA VISUAL AO MOVIMENTO */
+@media (prefers-reduced-motion: no-preference) {
+  .buggy-scene {
+    animation: buggySceneDrift 7s ease-in-out infinite;
+  }
+
+  @keyframes buggySceneDrift {
+    0%, 100% {
+      background-position: 50% 50%, 50% 100%;
+    }
+    50% {
+      background-position: 52% 48%, 48% 100%;
+    }
+  }
+}
+
+/* CELULAR */
+@media (max-width: 768px) {
+  .hero::after {
+    height: 18%;
+    filter: blur(14px);
+  }
+
+  .buggy-scene {
+    background-size: 100% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::after,
+  .buggy-scene {
+    animation: none !important;
+  }
+}
