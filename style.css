@@ -1650,3 +1650,131 @@ img {
     translate: none !important;
   }
 }
+
+/* ==========================================
+   TAIBA BUGGY — 3D CINEMATIC SHOWCASE
+========================================== */
+
+.buggy-scene {
+  position: relative;
+  isolation: isolate;
+  perspective: 1200px;
+}
+
+/* AURA DE LUZ ATRÁS DO BUGGY */
+.buggy-scene::before {
+  content: "";
+  position: absolute;
+  width: 75%;
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(40,125,145,.34) 0%,
+    rgba(40,125,145,.12) 38%,
+    transparent 72%
+  );
+  filter: blur(28px);
+  z-index: -1;
+  animation: buggyAura 5s ease-in-out infinite alternate;
+}
+
+@keyframes buggyAura {
+  from {
+    opacity: .45;
+    scale: .85;
+  }
+  to {
+    opacity: 1;
+    scale: 1.15;
+  }
+}
+
+/* CANVAS 3D */
+#buggyCanvas {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter:
+    drop-shadow(0 25px 28px rgba(0,0,0,.28))
+    drop-shadow(0 0 24px rgba(40,125,145,.16));
+  animation: buggyFloat 4.5s ease-in-out infinite;
+}
+
+@keyframes buggyFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+/* REFLEXO DE LUZ NO AMBIENTE */
+.buggy-scene::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  left: 0;
+  bottom: 12%;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(245,235,221,.65),
+    rgba(40,125,145,.5),
+    transparent
+  );
+  box-shadow: 0 0 25px rgba(40,125,145,.35);
+  opacity: .7;
+  animation: buggyLight 4s ease-in-out infinite;
+}
+
+@keyframes buggyLight {
+  0%, 100% {
+    opacity: .25;
+    scale: .7 1;
+  }
+  50% {
+    opacity: .9;
+    scale: 1 1;
+  }
+}
+
+/* REALCE DA CENA NO DESKTOP */
+@media (min-width: 769px) {
+  .buggy-scene {
+    transform-style: preserve-3d;
+  }
+
+  #buggyCanvas {
+    backface-visibility: hidden;
+  }
+}
+
+/* CELULAR */
+@media (max-width: 768px) {
+  .buggy-scene::before {
+    width: 95%;
+    filter: blur(18px);
+  }
+
+  #buggyCanvas {
+    animation-duration: 5.5s;
+  }
+}
+
+/* MOVIMENTO REDUZIDO */
+@media (prefers-reduced-motion: reduce) {
+  .buggy-scene::before,
+  .buggy-scene::after,
+  #buggyCanvas {
+    animation: none !important;
+  }
+}
