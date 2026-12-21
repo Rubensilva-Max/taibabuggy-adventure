@@ -1061,3 +1061,288 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
 });
+
+  /* =========================================================
+     TAIBA BUGGY ADVENTURE
+     CINEMATIC MOTION SYSTEM — V2
+  ========================================================= */
+
+  /* 01 — PROGRESSO DE ROLAGEM */
+
+  const progressBar = document.createElement("div");
+  progressBar.className = "page-progress";
+  document.body.appendChild(progressBar);
+
+  let progressTicking = false;
+
+  function updatePageProgress() {
+    const scrollable =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = scrollable > 0
+      ? (window.scrollY / scrollable) * 100
+      : 0;
+
+    progressBar.style.transform = `scaleX(${progress / 100})`;
+    progressTicking = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!progressTicking) {
+      requestAnimationFrame(updatePageProgress);
+      progressTicking = true;
+    }
+  }, { passive: true });
+
+  updatePageProgress();
+
+
+  /* 02 — PARTÍCULAS DE AREIA NO HERO */
+
+  const hero = document.querySelector(".hero");
+
+  if (hero && !reducedMotion) {
+    const particleLayer = document.createElement("div");
+    particleLayer.className = "sand-particles";
+    particleLayer.setAttribute("aria-hidden", "true");
+    hero.appendChild(particleLayer);
+
+    const particleCount = window.innerWidth <= 700 ? 14 : 28;
+
+    for (let i = 0; i < particleCount; i++) {
+      const particle = document.createElement("span");
+
+      particle.className = "sand-particle";
+      particle.style.left = `${Math.random() * 100}%`;
+      particle.style.top = `${Math.random() * 100}%`;
+      particle.style.setProperty(
+        "--particle-duration",
+        `${7 + Math.random() * 12}s`
+      );
+      particle.style.setProperty(
+        "--particle-delay",
+        `${Math.random() * -15}s`
+      );
+      particle.style.setProperty(
+        "--particle-size",
+        `${2 + Math.random() * 3}px`
+      );
+
+      particleLayer.appendChild(particle);
+    }
+  }
+
+
+  /* 03 — BOTÕES MAGNÉTICOS */
+
+  const magneticButtons = document.querySelectorAll(
+    ".primary-button, .booking-button, .header-button"
+  );
+
+  if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    magneticButtons.forEach(button => {
+      button.addEventListener("mousemove", event => {
+        const rect = button.getBoundingClientRect();
+
+        const x = event.clientX - rect.left - rect.width / 2;
+        const y = event.clientY - rect.top - rect.height / 2;
+
+        button.style.transform =
+          `translate(${x * 0.12}px, ${y * 0.18}px)`;
+      });
+
+      button.addEventListener("mouseleave", () => {
+        button.style.transform = "";
+      });
+    });
+  }
+
+
+  /* 04 — INCLINAÇÃO 3D DOS CARDS */
+
+  const tiltCards = document.querySelectorAll(
+    ".destination-card, .experience-card, .gallery-item"
+  );
+
+  if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    tiltCards.forEach(card => {
+      card.addEventListener("mousemove", event => {
+        const rect = card.getBoundingClientRect();
+
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+
+        const rotateY = (x - 0.5) * 7;
+        const rotateX = (0.5 - y) * 7;
+
+        card.style.transform =
+          `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+  }
+
+
+  /* 05 — MOVIMENTO DE PROFUNDIDADE NAS IMAGENS */
+
+  const depthImages = document.querySelectorAll(
+    ".experience-image img, .destination-card img, .gallery-item img"
+  );
+
+  if (!reducedMotion) {
+    let depthFrame = false;
+
+    function updateImageDepth() {
+      const viewport = window.innerHeight;
+
+      depthImages.forEach(img => {
+        const rect = img.getBoundingClientRect();
+
+        if (rect.bottom < 0 || rect.top > viewport) return;
+
+        const center = rect.top + rect.height / 2;
+        const distance = (center - viewport / 2) / viewport;
+
+        img.style.setProperty(
+          "--depth-shift",
+          `${distance * -13}px`
+        );
+      });
+
+      depthFrame = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!depthFrame) {
+        requestAnimationFrame(updateImageDepth);
+        depthFrame = true;
+      }
+    }, { passive: true });
+
+    updateImageDepth();
+  }
+
+
+  /* 06 — REVELAÇÃO ESCALONADA DOS ELEMENTOS */
+
+  const staggerGroups = document.querySelectorAll(
+    ".experience-grid, .destination-grid, .gallery-grid"
+  );
+
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    const staggerObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        const children = entry.target.children;
+
+        Array.from(children).forEach((child, index) => {
+          child.style.setProperty(
+            "--stagger-delay",
+            `${index * 150}ms`
+          );
+
+          child.classList.add("stagger-visible");
+        });
+
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.15 });
+
+    staggerGroups.forEach(group => staggerObserver.observe(group));
+  }
+
+
+  /* 07 — BRILHO QUE SEGUE O MOUSE */
+
+  if (
+    !reducedMotion &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches
+  ) {
+    document.querySelectorAll(
+      ".destination-card, .experience-card, .gallery-item"
+    ).forEach(card => {
+      card.addEventListener("mousemove", event => {
+        const rect = card.getBoundingClientRect();
+
+        card.style.setProperty(
+          "--mouse-x",
+          `${event.clientX - rect.left}px`
+        );
+
+        card.style.setProperty(
+          "--mouse-y",
+          `${event.clientY - rect.top}px`
+        );
+      });
+    });
+  }
+
+
+  /* 08 — ANIMAÇÃO DOS TÍTULOS DAS SEÇÕES */
+
+  const animatedTitles = document.querySelectorAll(
+    ".section-title, .manifesto h2, .booking h2"
+  );
+
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    const titleObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add("title-animated");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.3 });
+
+    animatedTitles.forEach(title => titleObserver.observe(title));
+  }
+
+
+  /* 09 — BOTÃO VOLTAR AO TOPO COM MOVIMENTO */
+
+  const backTop = document.querySelector(".back-top");
+
+  if (backTop) {
+    backTop.addEventListener("click", event => {
+      event.preventDefault();
+
+      window.scrollTo({
+        top: 0,
+        behavior: reducedMotion ? "auto" : "smooth"
+      });
+    });
+  }
+
+
+  /* 10 — MOVIMENTO SUAVE DO FUNDO */
+
+  if (!reducedMotion && hero) {
+    let heroFrame = false;
+
+    window.addEventListener("scroll", () => {
+      if (heroFrame) return;
+
+      heroFrame = true;
+
+      requestAnimationFrame(() => {
+        const amount = Math.min(window.scrollY, hero.offsetHeight);
+
+        const background = hero.querySelector(".hero-background");
+
+        if (background) {
+          background.style.setProperty(
+            "--scroll-depth",
+            `${amount * 0.18}px`
+          );
+        }
+
+        heroFrame = false;
+      });
+    }, { passive: true });
+  }
+
+  console.log("TAIBA MOTION SYSTEM V2 — ACTIVE");
