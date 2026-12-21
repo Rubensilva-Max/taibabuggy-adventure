@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#092D3B">
+
+  <title>Taiba Buggy Adventure | Viva a Experiência</title>
+
+  <meta name="description" content="Descubra as belezas de Taíba, Ceará, em experiências inesquecíveis de buggy pelas dunas, praias e paisagens naturais.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+
+  <!-- PRELOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-content">
+      <span class="loader-brand">TAIBA</span>
+      <div class="loader-line">
+        <div class="loader-progress" id="loaderProgress"></div>
+      </div>
+      <span class="loader-caption">PREPARANDO SUA EXPERIÊNCIA</span>
+    </div>
+  </div>
+
+  <!-- CURSOR -->
+  <div class="custom-cursor" id="cursor"></div>
+  <div class="cursor-outline" id="cursorOutline"></div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+
+    <a href="#inicio" class="logo">
+      <span class="logo-symbol">T</span>
+      <span class="logo-text">
+        TAIBA
+        <small>BUGGY ADVENTURE</small>
+      </span>
+    </a>
+
+    <nav class="navigation" id="navigation">
+      <a href="#inicio">Início</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#destinos">Destinos</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <a href="#contato" class="header-button">
+      Reservar passeio
+      <span>↗</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+      <span></span>
+      <span></span>
+    </button>
+
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+
+      <div class="hero-background"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-grain"></div>
+
+      <div class="hero-content">
+
+        <div class="hero-eyebrow reveal">
+          <span class="eyebrow-line"></span>
+          CEARÁ · BRASIL
+          <span class="eyebrow-line"></span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-line reveal">DESCUBRA</span>
+          <span class="title-line title-italic reveal">O EXTRAORDINÁRIO.</span>
+        </h1>
+
+        <p class="hero-description reveal">
+          Entre dunas, praias e horizontes infinitos.
+          Sua próxima aventura começa aqui.
+        </p>
+
+        <div class="hero-actions reveal">
+          <a href="#experiencia" class="primary-button">
+            Explore a experiência
+            <span>↗</span>
+          </a>
+
+          <a href="#galeria" class="text-button">
+            Descubra Taíba
+            <span>↓</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- CENA 3D -->
+      <div class="buggy-scene" id="buggyScene">
+        <canvas id="buggyCanvas"></canvas>
+        <div class="scene-shadow"></div>
+      </div>
+
+      <div class="hero-bottom">
+
+        <div class="hero-location">
+          <span class="location-dot"></span>
+          TAÍBA, CEARÁ
+        </div>
+
+        <div class="hero-scroll">
+          <span>ROLE PARA EXPLORAR</span>
+          <div class="scroll-line"></div>
+        </div>
+
+        <div class="hero-index">
+          <span>01</span>
+          <span class="index-divider"></span>
+          04
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="marquee-section">
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span>LIBERDADE</span>
+          <i>✳</i>
+          <span>AVENTURA</span>
+          <i>✳</i>
+          <span>NATUREZA</span>
+          <i>✳</i>
+          <span>EXPERIÊNCIA</span>
+          <i>✳</i>
+          <span>LIBERDADE</span>
+          <i>✳</i>
+          <span>AVENTURA</span>
+          <i>✳</i>
+          <span>NATUREZA</span>
+          <i>✳</i>
+          <span>EXPERIÊNCIA</span>
+          <i>✳</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIÊNCIA -->
+    <section class="experience section-padding" id="experiencia">
+
+      <div class="section-heading">
+
+        <div class="section-label reveal">
+          <span>01 / A EXPERIÊNCIA</span>
+        </div>
+
+        <h2 class="section-title reveal">
+          Muito além de um passeio.
+          <span>Uma história para viver.</span>
+        </h2>
+
+        <p class="section-description reveal">
+          Sinta a brisa do litoral, atravesse paisagens
+          impressionantes e descubra lugares que parecem
+          ter sido feitos para você.
+        </p>
+
+      </div>
+
+      <div class="experience-grid">
+
+        <article class="experience-card experience-main reveal">
+
+          <div class="experience-image">
+            <img
+              src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85"
+              alt="Paisagem natural e aventura"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="experience-card-content">
+            <span>01 — AVENTURA</span>
+            <h3>O caminho é a experiência.</h3>
+            <p>Explore paisagens incríveis e descubra a emoção de conhecer Taíba.</p>
+          </div>
+
+        </article>
+
+        <article class="experience-card experience-secondary reveal">
+
+          <div class="experience-image">
+            <img
+              src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1000&q=85"
+              alt="Dunas e paisagens naturais"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="experience-card-content">
+            <span>02 — NATUREZA</span>
+            <h3>Uma conexão com o paraíso.</h3>
+            <p>Descubra cenários naturais que tornam cada passeio especial.</p>
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- DESTINOS -->
+    <section class="destinations section-padding" id="destinos">
+
+      <div class="destinations-background"></div>
+
+      <div class="destinations-heading">
+
+        <div class="section-label reveal">
+          <span>02 / EXPLORE TAÍBA</span>
+        </div>
+
+        <h2 class="section-title reveal">
+          O paraíso está
+          <span>logo ali.</span>
+        </h2>
+
+        <p class="section-description reveal">
+          Cada paisagem guarda uma nova descoberta.
+          Prepare-se para explorar.
+        </p>
+
+      </div>
+
+      <div class="destination-grid">
+
+        <article class="destination-card reveal">
+          <img
+            src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+            alt="Praia e oceano"
+            loading="lazy"
+          >
+          <div class="destination-info">
+            <span>01 / LITORAL</span>
+            <h3>Horizontes azuis</h3>
+          </div>
+          <span class="destination-number">01</span>
+        </article>
+
+        <article class="destination-card reveal">
+          <img
+            src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85"
+            alt="Paisagem de dunas"
+            loading="lazy"
+          >
+          <div class="destination-info">
+            <span>02 / AVENTURA</span>
+            <h3>Entre as dunas</h3>
+          </div>
+          <span class="destination-number">02</span>
+        </article>
+
+        <article class="destination-card reveal">
+          <img
+            src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"
+            alt="Pôr do sol natural"
+            loading="lazy"
+          >
+          <div class="destination-info">
+            <span>03 / MOMENTOS</span>
+            <h3>O espetáculo do sol</h3>
+          </div>
+          <span class="destination-number">03</span>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- FRASE CINEMATOGRÁFICA -->
+    <section class="manifesto">
+
+      <div class="manifesto-image"></div>
+
+      <div class="manifesto-content">
+        <span class="section-label reveal">SINTA A LIBERDADE</span>
+
+        <h2 class="reveal">
+          Existem lugares
+          que você visita.
+          <span>Outros você sente.</span>
+        </h2>
+
+        <p class="reveal">TAIBA BUGGY ADVENTURE · CEARÁ</p>
+      </div>
+
+    </section>
+
+    <!-- GALERIA -->
+    <section class="gallery section-padding" id="galeria">
+
+      <div class="gallery-heading">
+
+        <div>
+          <div class="section-label reveal">
+            <span>03 / MOMENTOS INESQUECÍVEIS</span>
+          </div>
+
+          <h2 class="section-title reveal">
+            A aventura
+            <span>em cada detalhe.</span>
+          </h2>
+        </div>
+
+        <p class="gallery-description reveal">
+          Algumas experiências merecem
+          ser lembradas para sempre.
+        </p>
+
+      </div>
+
+      <div class="gallery-grid">
+
+        <div class="gallery-item gallery-large reveal">
+          <img
+            src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85"
+            alt="Paisagem natural"
+            loading="lazy"
+          >
+          <span>01 — NATUREZA</span>
+        </div>
+
+        <div class="gallery-item gallery-small reveal">
+          <img
+            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85"
+            alt="Montanhas e paisagens"
+            loading="lazy"
+          >
+          <span>02 — LIBERDADE</span>
+        </div>
+
+        <div class="gallery-item gallery-small reveal">
+          <img
+            src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1000&q=85"
+            alt="Natureza"
+            loading="lazy"
+          >
+          <span>03 — DESCOBERTA</span>
+        </div>
+
+        <div class="gallery-item gallery-large reveal">
+          <img
+            src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=85"
+            alt="Paisagem de viagem"
+            loading="lazy"
+          >
+          <span>04 — AVENTURA</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- RESERVAS -->
+    <section class="booking" id="contato">
+
+      <div class="booking-background"></div>
+
+      <div class="booking-content">
+
+        <span class="section-label reveal">
+          SUA PRÓXIMA AVENTURA COMEÇA AQUI
+        </span>
+
+        <h2 class="reveal">
+          O paraíso está esperando
+          <span>por você.</span>
+        </h2>
+
+        <p class="reveal">
+          Prepare-se para viver Taíba de um jeito diferente.
+          Entre em contato e descubra seu próximo passeio.
+        </p>
+
+        <a
+          href="https://wa.me/55SEUNUMERO"
+          class="booking-button reveal"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Reserve sua aventura
+          <span>↗</span>
+        </a>
+
+      </div>
+
+      <div class="booking-decoration">TAIBA</div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <a href="#inicio" class="logo footer-logo">
+      <span class="logo-symbol">T</span>
+      <span class="logo-text">
+        TAIBA
+        <small>BUGGY ADVENTURE</small>
+      </span>
+    </a>
+
+    <p>FEITO PARA QUEM NASCEU PARA EXPLORAR.</p>
+
+    <a href="#inicio" class="back-top">
+      VOLTAR AO TOPO ↑
+    </a>
+
+    <div class="footer-bottom">
+      <span>© 2026 TAIBA BUGGY ADVENTURE</span>
+      <span>CEARÁ · BRASIL</span>
+    </div>
+
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
