@@ -1342,7 +1342,3 @@ document.addEventListener("DOMContentLoaded", () => {
 
         heroFrame = false;
       });
-    }, { passive: true });
-  }
-
-  console.log("TAIBA MOTION SYSTEM V2 — ACTIVE");
